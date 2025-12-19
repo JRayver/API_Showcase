@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container my-5">
+        <div class="row mb-4 justify-content-center">
+            <div class="col-12 col-md-8">
+                <img src="logo.png" alt="Logo" class="Logo d-block mx-auto mb-3">
+                <div class="h3 text-top p-3 text-center mb-2">
+                    Bosses
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container my-3 mx-auto">
+        <div class="row">
+            <div class="col">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <button class="btn btn-next btn-outline-warning" onclick="prevPage()" id="prevBtn">Previous Page</button>
+                    <span id="pageText" class="h4 m-0 text-warning">Page 1</span>
+                    <button class="btn btn-next btn-outline-warning" onclick="nextPage()" id="nextBtn">Next Page</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mb-5">
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4" id="contentArea">
+        </div>
+    </div>
+
+    <script>
+        var pageText = document.getElementById("pageText");
+        var contentArea = document.getElementById("contentArea");
+        var allBosses = [];
+        var bossesPerPage = 9;
+        var page = 1;
+
+        function prevPage() {
+            if (page > 1) {
+                page--;
+                pageText.innerHTML = "Page " + page;
+                contentArea.innerHTML = "";
+                renderBosses();
+            }
+        }
+
+        function nextPage() {
+            const maxPages = Math.ceil(allBosses.length / bossesPerPage);
+            if (page < maxPages) {
+                page++;
+                pageText.innerHTML = "Page " + page;
+                contentArea.innerHTML = "";
+                renderBosses();
+            }
+        }
+
+        const fetchAllBosses = async () => {
+            try {
+                const response = await fetch('https://eldenring.fanapis.com/api/bosses?limit=100');
+                const bossData = await response.json();
+                allBosses = bossData.data;
+                pageText.innerHTML = "Page " + page;
+                renderBosses();
+            } catch (error) {
+                console.error("Fetch failed:", error);
+                contentArea.innerHTML = "<p class='text-center w-100 mt-5 text-danger'>Failed to load boss data. The API may be unavailable.</p>";
+            }
+        }
+
+        const renderBosses = () => {
+            contentArea.innerHTML = "";
+            const startIndex = (page - 1) * bossesPerPage;
+            const endIndex = page * bossesPerPage;
+            const currentBosses = allBosses.slice(startIndex, endIndex);
+
+            currentBosses.forEach((boss) => {
+                const name = boss.name || 'Unknown Boss';
+                const location = boss.region || 'Unknown Region';
+                const picture = boss.image || 'https://via.placeholder.com/400x200?text=No+Image';
+
+                contentArea.innerHTML += `
+                <div class="col">
+                    <div class="card h-100 bg-dark text-light border-secondary">
+                        <img src="${picture}" class="card-img-top" alt="${name}" style="height: 200px; object-fit: cover;">
+                        <div class="card-body">
+                            <h5 class="card-title text-warning">${name}</h5>
+                            <p class="card-text">
+                                <strong>Location:</strong> ${location}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                `;
+            });
+        }
+
+        fetchAllBosses();
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous">
+    </script>
+
+</body>
+</html>

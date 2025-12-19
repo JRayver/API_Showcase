@@ -1,0 +1,56 @@
+body {
+    background-color: #212529;
+    color: #f8f9fa;
+}
+
+.Logo {
+    height: auto;
+    width: 300px;
+    margin-bottom: 10px;
+}
+
+.text-top {
+    color: #ffc107;
+}
+
+.card {
+    transition: transform 0.2s;
+    border: 1px solid #444;
+}
+
+.card:hover {
+    transform: scale(1.02);
+    border-color: #ffc107;
+}
+
+.text-top {
+    background-color: #2c2c2c;
+    color: #ffc107;
+}
+
+.card-img-top-custom {
+    height: 200px;
+    width: 100%;
+    object-fit: cover;
+    border-bottom: 1px solid #495057;
+}
+
+.btn-next {
+    transition: transform 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.btn-next:hover {
+    transform: scale(1.05);
+    border-color: #ffc107;
+}
+.page-link {
+    background-color: #343a40;
+    border-color: #495057;
+    color: #f8f9fa;
+}
+
+.page-item.active .page-link {
+    background-color: #ffc107;
+    border-color: #ffc107;
+    color: #212529;
+}
